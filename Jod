@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MySocial - Login</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    width: 350px;
+    text-align: center;
+}
+
+.logo {
+    font-size: 50px;
+    color: #1877f2;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: #1877f2;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #166fe5;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="logo">MySocial</div>
+
+    <input type="text" id="username" placeholder="Enter your name">
+    <input type="password" id="password" placeholder="Enter any password">
+
+    <button onclick="login()">Log In</button>
+</div>
+
+<script>
+function login() {
+    let name = document.getElementById("username").value;
+
+    if(name === "") {
+        alert("Enter your name first!");
+        return;
+    }
+
+    // Save name temporarily
+    localStorage.setItem("username", name);
+
+    // Redirect
+    window.location.href = "home.html";
+}
+</script>
+
+</body>
+</html>
